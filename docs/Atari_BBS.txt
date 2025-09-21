@@ -1,0 +1,165 @@
+
+The Atascii Arcade: Complete System Documentation
+Version: 1.0
+Date: September 17, 2025
+
+Table of Contents
+Part 1: User Guide
+1.1. Connecting to the Arcade
+
+1.2. First-Time Login & Registration
+
+1.3. The Main Menu & Navigation
+
+1.4. Multi-User Interaction & Who's Online
+
+1.5. Online Games
+
+Part 2: System Administrator's Guide
+2.1. Getting Started: Installation & First Run
+
+2.2. Server Execution & Management
+
+2.3. Security Features
+
+2.4. The SysOp Menu (.sysop)
+
+2.5. Customization via .bbs Files
+
+Part 1: User Guide 🕹️
+This section covers everything you need to know to connect, play, and interact with others in the Arcade.
+
+1.1. Connecting to the Arcade
+You have three ways to connect, each on a different port. For the best experience and security, Secure Telnet (TelnetS) or SSH is highly recommended as they protect your password during login.
+
+Standard Telnet (Port 1983): A basic, unencrypted connection suitable for clients that do not support encryption.
+
+Secure TelnetS (Port 992): A fully encrypted connection that protects your password and all session data. Use a client that supports TLS, like ncat, KiTTY, or SyncTERM.
+
+SSH (Port 2222): A fully encrypted connection, providing a secure alternative to TelnetS.
+
+1.2. First-Time Login & Registration
+If you are a new user, type new at the "Enter your handle" prompt. The system will guide you through choosing a unique handle (username) and will assign you a temporary, 8-character password.
+
+Log in with your handle and the temporary password. You will be immediately required to choose a new, permanent password to secure your account.
+
+1.3. The Main Menu & Navigation
+The main menu is your central hub. From here, you can access all the primary features of the BBS with single-letter commands. You can also navigate between the different themed rooms of the Arcade using the go <direction> command (e.g., go north or the shorthand g n).
+
+1.4. Multi-User Interaction & Who's Online
+The Arcade is a shared space. You can see who else is currently connected by using the w command from the main menu. This will show a list of all online users, their current status (e.g., idle, in_game), and their location in the Arcade.
+
+1.5. Online Games
+The heart of the Arcade is its collection of online games.
+
+The Game Menu
+From the main menu, press o to enter the Games Menu.
+
+A list of available games will be displayed with numbers.
+
+Enter the number of a game to see its description and details.
+
+From the details screen, you'll be prompted to Play now? [y/n].
+
+If you choose yes, you will be asked for your preferred mode: Single [s] or Multi-player [m]?
+
+Single-player (s): The game will launch immediately for you to play alone or against a computer opponent.
+
+Multi-player (m): The system will ask you to enter the handles of the other players you wish to challenge.
+
+Direct Commands (Power User)
+You can also bypass the menu and use commands directly from the main prompt:
+
+challenge <game_key>: Starts a single-player game.
+
+challenge <player1> <player2> to <game_key>: Issues a multiplayer challenge to the specified players.
+
+accept <id>: Accepts a pending challenge you have received.
+
+Part 2: System Administrator's Guide ⚙️
+This section provides the technical details for setting up, managing, and customizing the server.
+
+2.1. Getting Started: Installation & First Run
+Follow these steps to get your Atascii Arcade server running from scratch.
+
+Step 1: Prerequisites
+You will need Python 3.7 or newer installed. The server also depends on a few external libraries. Create a file named requirements.txt in your main server directory and add the following lines to it:
+
+aiosqlite
+bcrypt
+asyncssh
+Step 2: Install Dependencies
+Open a terminal or command prompt in your server directory and run the following command to install the required libraries:
+
+Bash
+
+pip install -r requirements.txt
+Step 3: (Optional) Configure Secure Telnet (TLS)
+To enable the encrypted TelnetS server on port 992, you must generate SSL certificate files and place them in your server directory. The server looks for two specific files:
+
+cert.pem (your public certificate)
+
+key.pem (your private key)
+
+If these files are not present, the TelnetS server will not start, but all other servers will run normally.
+
+Step 4: Run the Server
+In your terminal, run the main server file:
+
+Bash
+
+python server.py
+The server will perform its initial setup, automatically creating the bbs.sqlite database and the ssh_host_key file.
+
+You will see the management console prompt: bbs>
+
+To make your BBS live and accessible, type start and press Enter.
+
+2.2. Server Execution & Management
+The server is managed through the bbs> console. The main commands are:
+
+start: Starts all configured servers and makes the BBS live.
+
+stop: Cleanly shuts down all live servers and returns you to the bbs> prompt.
+
+exit: Stops the servers (if running) and exits the management program.
+
+2.3. Security Features
+Automatic IP Banning: If an IP connects more than 12 times in a 60-second window, it is permanently banned. Banned IPs are stored in banned_ips.txt. You can manually unban an IP by removing it from this file; the change will take effect on the next server restart. You can configure the limits by editing the CONNECTION_LIMIT and TIME_WINDOW_SECONDS constants in server.py.
+
+Instance Locking: The server prevents multiple copies from running at the same time by locking a local network port (19833 by default). You can configure the port used by changing the LOCK_PORT constant in server.py.
+
+2.4. The SysOp Menu (.sysop)
+Users with an access level of 100 or higher can access a powerful administrative menu by typing .sysop at the main prompt.
+
+1. System Status & Online Users: Displays server uptime and a detailed list of all connected users, including their IP address and access level.
+
+2. Broadcast & Kick:
+
+(B)roadcast: Sends a real-time message to all online users.
+
+(K)ick: Forcibly disconnects a user from the server.
+
+3. User Management:
+
+(L)ist: Shows all registered users in the database.
+
+(E)dit: Changes a user's access level.
+
+(R)eset: Resets a user's password to a new temporary one.
+
+(D)elete: Permanently removes a user from the database.
+
+4. Message Base Management: Tools to globally read, search, and delete private messages.
+
+5. File Base Management: Tools to list, edit, rename, and delete files in the file transfer area.
+
+6. ATASCII Text Editor: A simple built-in line editor for creating and editing text files (like bulletins or menus) directly on the server.
+
+2.5. Customization via .bbs Files
+The look and feel of your BBS can be customized by editing text files in the menus/ directory. You can use any text or ATASCII editor to add art and change the text.
+
+If a menu file (e.g., menus/main_menu.bbs) is missing or deleted, the server will automatically fall back to a hard-coded, default version of that menu. This ensures the BBS always remains functional while allowing for easy customization.
+
+
+Explain the ATASCII text editor in more detail.

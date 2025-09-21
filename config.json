@@ -1,0 +1,21 @@
+{
+    "TELNET_PORT": 1983,
+    "TELNETS_PORT": 992,
+    "SSH_PORTS": [
+        2222,
+        5555
+    ],
+    "FUJINET_PORT": 6502,
+    "HTTP_PORT": 80,
+    "HTTPS_PORT": 443,
+    "IPC_PORT": 8888,
+    "LOCK_PORT": 19833,
+    "WEB_PROXY_TARGET_HOST": "10.0.0.106",
+    "IPC_HOST": "127.0.0.1",
+    "DB_FILE": "bbs.sqlite",
+    "FILE_DIR": "BBS_FILES",
+    "BAN_FILE": "banned_ips.txt",
+    "SSH_HOST_KEY_FILE": "ssh_host_key",
+    "CERT_FILE": "spynet.pem",
+    "KEY_FILE": "spynet.key"
+}
